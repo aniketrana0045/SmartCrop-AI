@@ -2,6 +2,9 @@
 
 An AI-powered plant disease detection system using Deep Learning, CNNs and MobileNetV2 transfer learning.
 
+<img width="2559" height="1599" alt="image" src="https://github.com/user-attachments/assets/857025eb-514e-4893-be34-1ca85cfb495c" />
+
+
 ## Overview
 
 SmartCrop AI helps identify plant diseases from leaf images and provides disease management recommendations. The project supports United Nations Sustainable Development Goal 2 (Zero Hunger).
