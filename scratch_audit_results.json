@@ -1,0 +1,244 @@
+{
+  "supported_tests": [
+    {
+      "label": "Tomato Early Blight",
+      "crop_confirmed": true,
+      "top_crop": "Tomato (99.97%)",
+      "disease_confirmed": true,
+      "top_disease": "Early Blight (96.37%)",
+      "status": "Pathogen Detected"
+    },
+    {
+      "label": "Tomato Late Blight",
+      "crop_confirmed": true,
+      "top_crop": "Tomato (99.89%)",
+      "disease_confirmed": true,
+      "top_disease": "Late Blight (99.86%)",
+      "status": "Pathogen Detected"
+    },
+    {
+      "label": "Tomato Yellow Leaf Curl",
+      "crop_confirmed": true,
+      "top_crop": "Tomato (100.0%)",
+      "disease_confirmed": true,
+      "top_disease": "Tomato Yellow Leaf Curl Virus (100.0%)",
+      "status": "Pathogen Detected"
+    },
+    {
+      "label": "Tomato Healthy",
+      "crop_confirmed": true,
+      "top_crop": "Tomato (100.0%)",
+      "disease_confirmed": true,
+      "top_disease": "Healthy Foliage (100.0%)",
+      "status": "Healthy Foliage"
+    },
+    {
+      "label": "Apple Scab",
+      "crop_confirmed": true,
+      "top_crop": "Apple (100.0%)",
+      "disease_confirmed": true,
+      "top_disease": "Apple Scab (99.99%)",
+      "status": "Pathogen Detected"
+    },
+    {
+      "label": "Apple Healthy",
+      "crop_confirmed": true,
+      "top_crop": "Apple (99.97%)",
+      "disease_confirmed": true,
+      "top_disease": "Healthy Foliage (99.97%)",
+      "status": "Healthy Foliage"
+    },
+    {
+      "label": "Pepper Bacterial Spot",
+      "crop_confirmed": true,
+      "top_crop": "Bell Pepper (100.0%)",
+      "disease_confirmed": true,
+      "top_disease": "Bacterial Spot (88.78%)",
+      "status": "Pathogen Detected"
+    },
+    {
+      "label": "Pepper Healthy",
+      "crop_confirmed": true,
+      "top_crop": "Bell Pepper (99.42%)",
+      "disease_confirmed": true,
+      "top_disease": "Healthy Foliage (99.4%)",
+      "status": "Healthy Foliage"
+    },
+    {
+      "label": "Corn Common Rust",
+      "crop_confirmed": true,
+      "top_crop": "Corn (Maize) (100.0%)",
+      "disease_confirmed": true,
+      "top_disease": "Common Rust (100.0%)",
+      "status": "Pathogen Detected"
+    },
+    {
+      "label": "Corn Healthy",
+      "crop_confirmed": true,
+      "top_crop": "Corn (Maize) (100.0%)",
+      "disease_confirmed": true,
+      "top_disease": "Healthy Foliage (100.0%)",
+      "status": "Healthy Foliage"
+    },
+    {
+      "label": "Potato Early Blight",
+      "crop_confirmed": true,
+      "top_crop": "Potato (100.0%)",
+      "disease_confirmed": true,
+      "top_disease": "Early Blight (100.0%)",
+      "status": "Pathogen Detected"
+    },
+    {
+      "label": "Potato Late Blight",
+      "crop_confirmed": true,
+      "top_crop": "Potato (99.99%)",
+      "disease_confirmed": true,
+      "top_disease": "Late Blight (99.99%)",
+      "status": "Pathogen Detected"
+    },
+    {
+      "label": "Potato Healthy",
+      "crop_confirmed": true,
+      "top_crop": "Potato (94.15%)",
+      "disease_confirmed": true,
+      "top_disease": "Healthy Foliage (93.5%)",
+      "status": "Healthy Foliage"
+    },
+    {
+      "label": "Grape Black Rot",
+      "crop_confirmed": true,
+      "top_crop": "Grape (99.85%)",
+      "disease_confirmed": true,
+      "top_disease": "Black Rot (92.64%)",
+      "status": "Pathogen Detected"
+    },
+    {
+      "label": "Grape Healthy",
+      "crop_confirmed": true,
+      "top_crop": "Grape (100.0%)",
+      "disease_confirmed": true,
+      "top_disease": "Healthy Foliage (100.0%)",
+      "status": "Healthy Foliage"
+    },
+    {
+      "label": "Strawberry Leaf Scorch",
+      "crop_confirmed": true,
+      "top_crop": "Strawberry (100.0%)",
+      "disease_confirmed": true,
+      "top_disease": "Leaf Scorch (100.0%)",
+      "status": "Pathogen Detected"
+    },
+    {
+      "label": "Strawberry Healthy",
+      "crop_confirmed": true,
+      "top_crop": "Strawberry (100.0%)",
+      "disease_confirmed": true,
+      "top_disease": "Healthy Foliage (100.0%)",
+      "status": "Healthy Foliage"
+    }
+  ],
+  "ambiguous_tests": [
+    {
+      "name": "Random Noise",
+      "crop_confirmed": true,
+      "disease_confirmed": true,
+      "top3": [
+        {
+          "rank": 1,
+          "raw_class": "Corn_(maize)___Northern_Leaf_Blight",
+          "crop": "Corn (Maize)",
+          "condition": "Northern Leaf Blight",
+          "status": "Diseased",
+          "probability": 91.2,
+          "prob_ratio": 0.9119994044303894
+        },
+        {
+          "rank": 2,
+          "raw_class": "Tomato___healthy",
+          "crop": "Tomato",
+          "condition": "Healthy Foliage",
+          "status": "Healthy",
+          "probability": 4.94,
+          "prob_ratio": 0.04941289499402046
+        },
+        {
+          "rank": 3,
+          "raw_class": "Corn_(maize)___Common_rust_",
+          "crop": "Corn (Maize)",
+          "condition": "Common Rust",
+          "status": "Diseased",
+          "probability": 3.72,
+          "prob_ratio": 0.03715360909700394
+        }
+      ]
+    },
+    {
+      "name": "Flat Dark Green",
+      "crop_confirmed": true,
+      "disease_confirmed": true,
+      "top3": [
+        {
+          "rank": 1,
+          "raw_class": "Corn_(maize)___healthy",
+          "crop": "Corn (Maize)",
+          "condition": "Healthy Foliage",
+          "status": "Healthy",
+          "probability": 78.65,
+          "prob_ratio": 0.7864760756492615
+        },
+        {
+          "rank": 2,
+          "raw_class": "Tomato___Late_blight",
+          "crop": "Tomato",
+          "condition": "Late Blight",
+          "status": "Diseased",
+          "probability": 8.69,
+          "prob_ratio": 0.08693507313728333
+        },
+        {
+          "rank": 3,
+          "raw_class": "Tomato___healthy",
+          "crop": "Tomato",
+          "condition": "Healthy Foliage",
+          "status": "Healthy",
+          "probability": 5.7,
+          "prob_ratio": 0.05697477608919144
+        }
+      ]
+    },
+    {
+      "name": "Color Gradient",
+      "crop_confirmed": true,
+      "disease_confirmed": true,
+      "top3": [
+        {
+          "rank": 1,
+          "raw_class": "Corn_(maize)___healthy",
+          "crop": "Corn (Maize)",
+          "condition": "Healthy Foliage",
+          "status": "Healthy",
+          "probability": 98.97,
+          "prob_ratio": 0.9897204041481018
+        },
+        {
+          "rank": 2,
+          "raw_class": "Cherry_(including_sour)___Powdery_mildew",
+          "crop": "Cherry",
+          "condition": "Powdery Mildew",
+          "status": "Diseased",
+          "probability": 0.38,
+          "prob_ratio": 0.003790578804910183
+        },
+        {
+          "rank": 3,
+          "raw_class": "Tomato___Late_blight",
+          "crop": "Tomato",
+          "condition": "Late Blight",
+          "status": "Diseased",
+          "probability": 0.32,
+          "prob_ratio": 0.00317588378675282
+        }
+      ]
+    }
+  ]
+}

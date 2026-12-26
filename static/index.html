@@ -1,0 +1,2095 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartCrop AI | Crop Disease Detector &amp; Plant Health Dashboard</title>
+  <meta name="description"
+    content="Farmer-friendly plant health detector with instant crop and disease identification, English & Hindi support, camera capture, printable reports, and agricultural project overview.">
+
+  <!-- Typography (includes Devanagari support for Hindi) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet">
+
+  <!-- PWA Manifest & Theme -->
+  <meta name="theme-color" content="#15803d">
+  <link rel="manifest" href="/static/manifest.json">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="/static/css/style.css?v=20261122h">
+</head>
+
+<body class="agronomy-app">
+
+  <!-- Mobile Top Header Bar (visible on tablets & phones) -->
+  <header class="mobile-topbar">
+    <button type="button" class="hamburger-btn" id="btn-mobile-menu" aria-label="Open navigation menu"
+      aria-expanded="false" aria-controls="sidebar">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+        stroke-linecap="round" stroke-linejoin="round">
+        <line x1="3" y1="6" x2="21" y2="6" />
+        <line x1="3" y1="12" x2="21" y2="12" />
+        <line x1="3" y1="18" x2="21" y2="18" />
+      </svg>
+    </button>
+
+    <div class="mobile-brand">
+      <span class="mobile-brand-dot"></span>
+      <span class="mobile-brand-name">SmartCrop AI</span>
+      <span class="mobile-brand-sep">/</span>
+      <span class="mobile-active-label" id="mobile-active-label">Disease Detector</span>
+    </div>
+
+    <div class="topbar-right mobile-topbar-controls">
+      <button type="button" class="btn-install-app" id="btn-install-mobile" data-install-app style="display: none;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+          <polyline points="7 10 12 15 17 10" />
+          <line x1="12" y1="15" x2="12" y2="3" />
+        </svg>
+        <span data-i18n="btnInstallApp">Install App</span>
+      </button>
+      <button type="button" class="field-contrast-btn" id="btn-contrast-mobile" data-contrast-toggle
+        aria-pressed="false" title="High-Contrast Outdoor Field Mode">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2" />
+          <path d="M12 20v2" />
+          <path d="m4.93 4.93 1.41 1.41" />
+          <path d="m17.66 17.66 1.41 1.41" />
+          <path d="M2 12h2" />
+          <path d="M20 12h2" />
+          <path d="m6.34 17.66-1.41 1.41" />
+          <path d="m19.07 4.93-1.41 1.41" />
+        </svg>
+        <span data-i18n="btnFieldContrast">Field Contrast</span>
+      </button>
+      <div class="lang-toggle" role="group" aria-label="Language switch">
+        <button type="button" class="lang-btn active" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="hi">हिंदी</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
+
+  <!-- Dashboard Shell -->
+  <div class="dashboard-shell">
+
+    <!-- Responsive Left Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Dashboard Navigation">
+      <div class="sidebar-top">
+        <div class="sidebar-brand">
+          <div class="brand-symbol" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+            </svg>
+          </div>
+          <div class="brand-titles">
+            <span class="brand-name">SmartCrop <span class="brand-accent">AI</span></span>
+            <span class="brand-sub" data-i18n="brandSub">Plant Health Helper</span>
+          </div>
+        </div>
+
+        <button type="button" class="sidebar-close-btn" id="btn-close-sidebar" aria-label="Close navigation menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Status Pill -->
+      <div class="sidebar-telemetry">
+        <span class="telemetry-indicator online"></span>
+        <span class="telemetry-text"><strong data-i18n="engineOnline">Ready to Scan</strong></span>
+      </div>
+
+      <!-- 5-Tab Primary Navigation -->
+      <div class="sidebar-section-label" data-i18n="sidebarModules">Menu</div>
+      <nav class="sidebar-nav" role="tablist" aria-label="SmartCrop Dashboard Sections">
+        <button type="button" class="sidebar-nav-item active" role="tab" id="nav-tab-detector" aria-selected="true"
+          aria-controls="tab-detector" data-tab="detector" data-label-key="navDetector">
+          <span class="nav-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+            </svg>
+          </span>
+          <span class="nav-text" data-i18n="navDetector">Disease Detector</span>
+          <span class="nav-pill" data-i18n="navLive">Live</span>
+        </button>
+
+        <button type="button" class="sidebar-nav-item" role="tab" id="nav-tab-library" aria-selected="false"
+          aria-controls="tab-library" data-tab="library" data-label-key="navLibrary">
+          <span class="nav-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+            </svg>
+          </span>
+          <span class="nav-text" data-i18n="navLibrary">Crop Library</span>
+        </button>
+
+        <button type="button" class="sidebar-nav-item" role="tab" id="nav-tab-overview" aria-selected="false"
+          aria-controls="tab-overview" data-tab="overview" data-label-key="navOverview">
+          <span class="nav-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M2 12h20" />
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+            </svg>
+          </span>
+          <span class="nav-text" data-i18n="navOverview">Project Overview &amp; SDG 2</span>
+        </button>
+
+        <button type="button" class="sidebar-nav-item" role="tab" id="nav-tab-dataset" aria-selected="false"
+          aria-controls="tab-dataset" data-tab="dataset" data-label-key="navDataset">
+          <span class="nav-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <ellipse cx="12" cy="5" rx="9" ry="3" />
+              <path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5" />
+              <path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3" />
+            </svg>
+          </span>
+          <span class="nav-text" data-i18n="navDataset">Dataset &amp; EDA</span>
+        </button>
+
+        <button type="button" class="sidebar-nav-item" role="tab" id="nav-tab-architecture" aria-selected="false"
+          aria-controls="tab-architecture" data-tab="architecture" data-label-key="navArchitecture">
+          <span class="nav-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 2 7 12 12 22 7 12 2" />
+              <polyline points="2 17 12 22 22 17" />
+              <polyline points="2 12 12 17 22 12" />
+            </svg>
+          </span>
+          <span class="nav-text" data-i18n="navArchitecture">Architecture &amp; Models</span>
+        </button>
+
+        <button type="button" class="sidebar-nav-item" role="tab" id="nav-tab-evaluation" aria-selected="false"
+          aria-controls="tab-evaluation" data-tab="evaluation" data-label-key="navEvaluation">
+          <span class="nav-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 3v18h18" />
+              <path d="m19 9-5 5-4-4-3 3" />
+            </svg>
+          </span>
+          <span class="nav-text" data-i18n="navEvaluation">Model Evaluation</span>
+        </button>
+      </nav>
+
+      <!-- Sidebar Footer Metadata -->
+      <div class="sidebar-footer">
+        <div class="sidebar-sdg-card">
+          <div class="sdg-pill" data-i18n="sdgPill">UN SDG 2 &bull; ZERO HUNGER</div>
+          <p class="sdg-mini-copy" data-i18n="sdgCopy">Simple, fast crop leaf health checks to protect harvests.</p>
+          <div class="sidebar-specs-row">
+            <span><strong>14</strong> Crops</span>
+            <span>&bull;</span>
+            <span><strong>38</strong> Conditions</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Dashboard Content Viewport -->
+    <main class="dashboard-main" id="dashboard-main">
+
+      <!-- Desktop Top Utility Bar with EN | हिंदी Language Switch -->
+      <div class="desktop-topbar">
+        <div class="topbar-breadcrumb">
+          <span class="topbar-dot"></span>
+          <span class="topbar-section-name" id="desktop-active-label">Disease Detector</span>
+        </div>
+        <div class="topbar-right">
+          <button type="button" class="btn-install-app" id="btn-install-desktop" data-install-app
+            style="display: none;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            <span data-i18n="btnInstallApp">Install App</span>
+          </button>
+          <button type="button" class="field-contrast-btn" id="btn-contrast-desktop" data-contrast-toggle
+            aria-pressed="false" title="High-Contrast Outdoor Field Mode">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2" />
+              <path d="M12 20v2" />
+              <path d="m4.93 4.93 1.41 1.41" />
+              <path d="m17.66 17.66 1.41 1.41" />
+              <path d="M2 12h2" />
+              <path d="M20 12h2" />
+              <path d="m6.34 17.66-1.41 1.41" />
+              <path d="m19.07 4.93-1.41 1.41" />
+            </svg>
+            <span data-i18n="btnFieldContrast">Field Contrast</span>
+          </button>
+          <div class="lang-toggle" role="group" aria-label="Language switch">
+            <button type="button" class="lang-btn active" data-lang="en">EN</button>
+            <button type="button" class="lang-btn" data-lang="hi">हिंदी</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================================================================
+           TAB 1: DISEASE DETECTOR (Farmer-Friendly, Zero Percentages)
+           ================================================================ -->
+      <section class="tab-section active" id="tab-detector" role="tabpanel" aria-labelledby="nav-tab-detector">
+        <header class="page-header-card">
+          <div class="page-header-copy">
+            <span class="section-eyebrow" data-i18n="detectorEyebrow">Plant Health Check</span>
+            <h1 class="page-title" data-i18n="detectorTitle">Crop Disease Detector</h1>
+            <p class="page-subtitle" data-i18n="detectorSubtitle">Take a photo or upload a single leaf picture to
+              instantly identify the plant, check for disease, and get simple cure and prevention steps.</p>
+          </div>
+        </header>
+
+        <!-- Diagnostic Split Grid: Upload/Camera (Left) vs Diagnosis Result (Right) -->
+        <div class="diagnostic-grid" id="studio">
+
+          <!-- LEFT COLUMN: Photo Upload & Camera -->
+          <div class="panel intake-panel" aria-labelledby="intake-title">
+            <div class="panel-header">
+              <div class="panel-header-title">
+                <svg class="panel-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path
+                    d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" />
+                  <circle cx="12" cy="13" r="3" />
+                </svg>
+                <h2 id="intake-title" data-i18n="intakeTitle">Check Your Plant</h2>
+              </div>
+              <span class="panel-badge" id="intake-mode-badge" data-i18n="intakeBadge">Auto-Detect Ready</span>
+            </div>
+
+            <div class="panel-body">
+
+              <!-- Mode Switcher: Scan Leaf Photo vs. Field Scout (Multi-Leaf) vs. No Photo? Symptoms -->
+              <div class="intake-mode-switcher three-modes" role="tablist" aria-label="Diagnosis input mode">
+                <button type="button" class="mode-switch-btn active" id="btn-mode-photo" role="tab" aria-selected="true"
+                  aria-controls="photo-scan-view">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path
+                      d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" />
+                    <circle cx="12" cy="13" r="3" />
+                  </svg>
+                  <span data-i18n="modeScanPhoto">Scan Leaf Photo</span>
+                </button>
+                <button type="button" class="mode-switch-btn" id="btn-mode-scout" role="tab" aria-selected="false"
+                  aria-controls="field-scout-view">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="7" height="7" rx="1" />
+                    <rect x="14" y="3" width="7" height="7" rx="1" />
+                    <rect x="3" y="14" width="7" height="7" rx="1" />
+                    <rect x="14" y="14" width="7" height="7" rx="1" />
+                  </svg>
+                  <span data-i18n="modeFieldScout">Field Scout (Multi-Leaf)</span>
+                </button>
+                <button type="button" class="mode-switch-btn" id="btn-mode-symptoms" role="tab" aria-selected="false"
+                  aria-controls="symptom-checker-view">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 11l3 3L22 4" />
+                    <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+                  </svg>
+                  <span data-i18n="modeCheckSymptoms">No Photo? Symptoms</span>
+                </button>
+              </div>
+
+              <!-- MODE 1: Scan Leaf Photo View -->
+              <div class="intake-mode-view" id="photo-scan-view">
+
+                <!-- Crop Selector: Quick-Tap Visual Pills + Full Dropdown -->
+                <div class="field-group">
+                  <label for="crop-selector" class="field-label">
+                    <span class="label-text" data-i18n="cropLabel">Select Crop (Optional)</span>
+                    <span class="label-hint" data-i18n="cropHint">Leave on Auto-Detect to automatically identify both
+                      plant and problem</span>
+                  </label>
+
+                  <div class="crop-quick-pills" id="crop-quick-pills" role="group" aria-label="Quick crop filter">
+                    <button type="button" class="crop-pill active" data-crop-val="auto">
+                      <span class="crop-pill-ico" aria-hidden="true">&#10024;</span>
+                      <span data-i18n="pillAuto">Auto-Detect</span>
+                    </button>
+                    <button type="button" class="crop-pill" data-crop-val="Tomato">
+                      <span class="crop-pill-ico" aria-hidden="true">&#127813;</span>
+                      <span data-i18n="pillTomato">Tomato</span>
+                    </button>
+                    <button type="button" class="crop-pill" data-crop-val="Corn (Maize)">
+                      <span class="crop-pill-ico" aria-hidden="true">&#127805;</span>
+                      <span data-i18n="pillCorn">Corn</span>
+                    </button>
+                    <button type="button" class="crop-pill" data-crop-val="Potato">
+                      <span class="crop-pill-ico" aria-hidden="true">&#129364;</span>
+                      <span data-i18n="pillPotato">Potato</span>
+                    </button>
+                    <button type="button" class="crop-pill" data-crop-val="Apple">
+                      <span class="crop-pill-ico" aria-hidden="true">&#127822;</span>
+                      <span data-i18n="pillApple">Apple</span>
+                    </button>
+                    <button type="button" class="crop-pill" data-crop-val="Grape">
+                      <span class="crop-pill-ico" aria-hidden="true">&#127815;</span>
+                      <span data-i18n="pillGrape">Grape</span>
+                    </button>
+                    <button type="button" class="crop-pill" data-crop-val="Bell Pepper">
+                      <span class="crop-pill-ico" aria-hidden="true">&#129745;</span>
+                      <span data-i18n="pillPepper">Bell Pepper</span>
+                    </button>
+                  </div>
+
+                  <div class="select-wrapper">
+                    <select id="crop-selector" class="form-select">
+                      <option value="auto" selected>Auto-Detect Plant &amp; Problem (Recommended)</option>
+                      <option value="Apple">Apple</option>
+                      <option value="Bell Pepper">Bell Pepper</option>
+                      <option value="Blueberry">Blueberry</option>
+                      <option value="Cherry">Cherry</option>
+                      <option value="Corn (Maize)">Corn (Maize)</option>
+                      <option value="Grape">Grape</option>
+                      <option value="Orange (Citrus)">Orange (Citrus)</option>
+                      <option value="Peach">Peach</option>
+                      <option value="Potato">Potato</option>
+                      <option value="Raspberry">Raspberry</option>
+                      <option value="Soybean">Soybean</option>
+                      <option value="Squash">Squash</option>
+                      <option value="Strawberry">Strawberry</option>
+                      <option value="Tomato">Tomato</option>
+                    </select>
+                    <div class="select-arrow" aria-hidden="true">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5">
+                        <polyline points="6 9 12 15 18 9" />
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Viewfinder Camera & Upload Dropzone -->
+                <div class="optical-dropzone viewfinder-dropzone" id="dropzone" tabindex="0" role="button"
+                  aria-label="Upload or snap a leaf photograph">
+                  <span class="vf-corner tl" aria-hidden="true"></span>
+                  <span class="vf-corner tr" aria-hidden="true"></span>
+                  <span class="vf-corner bl" aria-hidden="true"></span>
+                  <span class="vf-corner br" aria-hidden="true"></span>
+                  <input type="file" id="file-input" accept="image/jpeg,image/png,image/webp" style="display: none;">
+                  <input type="file" id="camera-input" accept="image/*" capture="environment" style="display: none;">
+
+                  <div class="dropzone-center">
+                    <div class="optical-icon-box">
+                      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+                        <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+                      </svg>
+                    </div>
+                    <div class="dropzone-text-primary" data-i18n="dropzoneTitle">Upload or Snap Leaf Photo</div>
+                    <div class="dropzone-text-secondary" data-i18n="dropzoneSub">Drag &amp; drop a leaf photo here,
+                      upload
+                      from gallery, or use your phone camera</div>
+                    <div class="dropzone-formats" data-i18n="dropzoneFormats">JPG &bull; PNG &bull; WEBP</div>
+
+                    <div class="dropzone-actions">
+                      <button type="button" class="btn-upload-primary" id="btn-browse">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                          stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                          <polyline points="17 8 12 3 7 8" />
+                          <line x1="12" y1="3" x2="12" y2="15" />
+                        </svg>
+                        <span data-i18n="btnBrowse">Upload Leaf Photo</span>
+                      </button>
+                      <button type="button" class="btn-camera" id="btn-camera">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                          stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                          <path
+                            d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" />
+                          <circle cx="12" cy="13" r="3" />
+                        </svg>
+                        <span data-i18n="btnCamera">Take Photo</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Specimen Preview & Check Button -->
+                <div class="specimen-stage" id="preview-box" style="display: none;">
+                  <div class="stage-frame">
+                    <img id="preview-img" class="stage-image" src="" alt="Selected Leaf Photo">
+                    <div class="stage-overlay">
+                      <div class="stage-tag" data-i18n="stageTag">PHOTO READY</div>
+                      <div class="stage-meta-row">
+                        <span id="preview-filename" class="stage-filename">leaf.jpg</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="stage-actions">
+                    <button type="button" class="btn-secondary" id="btn-clear-img">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <path d="M3 6h18" />
+                        <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+                      </svg>
+                      <span data-i18n="btnClear">Clear Photo</span>
+                    </button>
+                    <button type="button" class="btn-primary" id="btn-analyze">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8" />
+                        <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                      </svg>
+                      <span data-i18n="btnAnalyze">Check Plant Health</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- One-Tap Try Sample Leaf Strip -->
+                <div class="herbarium-section">
+                  <div class="herbarium-header">
+                    <div class="herbarium-title">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+                        <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+                      </svg>
+                      <span data-i18n="sampleStripTitle">Try Sample Leaf</span>
+                    </div>
+                    <span class="herbarium-note" data-i18n="sampleStripNote">Tap any leaf to test</span>
+                  </div>
+                  <div class="samples-scroll" id="samples-container">
+                    <!-- Populated with 4 one-tap samples from /static/samples -->
+                  </div>
+                </div>
+
+              </div><!-- /#photo-scan-view -->
+
+              <!-- MODE 1B: Batch Multi-Leaf Field Scout Mode (2 to 6 Leaves) -->
+              <div class="intake-mode-view field-scout-view" id="field-scout-view" style="display: none;">
+                <div class="symptom-intro-box">
+                  <strong data-i18n="scoutIntroTitle">Scout an Entire Plot at Once (2–6 Leaves)</strong>
+                  <p data-i18n="scoutIntroSub">Upload 2 to 6 leaf photos from different plants in your plot to get a
+                    quick field health summary and spot-treatment plan.</p>
+                </div>
+
+                <div class="optical-dropzone viewfinder-dropzone scout-dropzone" id="scout-dropzone" tabindex="0"
+                  role="button" aria-label="Upload 2 to 6 leaf photos for field scouting">
+                  <span class="vf-corner tl" aria-hidden="true"></span>
+                  <span class="vf-corner tr" aria-hidden="true"></span>
+                  <span class="vf-corner bl" aria-hidden="true"></span>
+                  <span class="vf-corner br" aria-hidden="true"></span>
+                  <input type="file" id="scout-file-input" accept="image/jpeg,image/png,image/webp" multiple
+                    style="display: none;">
+                  <div class="dropzone-center">
+                    <div class="optical-icon-box">
+                      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="7" height="7" rx="1" />
+                        <rect x="14" y="3" width="7" height="7" rx="1" />
+                        <rect x="3" y="14" width="7" height="7" rx="1" />
+                        <rect x="14" y="14" width="7" height="7" rx="1" />
+                      </svg>
+                    </div>
+                    <div class="dropzone-text-primary" data-i18n="scoutDropTitle">Select 2–6 Leaf Photos</div>
+                    <div class="dropzone-text-secondary" data-i18n="scoutDropSub">Drag &amp; drop multiple photos or
+                      click below to pick leaves from your field</div>
+                    <button type="button" class="btn-upload-primary" id="btn-scout-browse" style="margin-top: 0.7rem;">
+                      <span data-i18n="btnScoutBrowse">Choose 2–6 Photos</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="scout-selected-bar" id="scout-selected-bar" style="display: none;">
+                  <span id="scout-count-note">0 leaves selected</span>
+                  <div class="scout-preview-grid" id="scout-preview-grid"></div>
+                </div>
+
+                <div class="symptom-validation-msg" id="scout-validation-msg" style="display: none;" role="alert"
+                  data-i18n="scoutValidationErr">
+                  Please select between 2 and 6 leaf photos to run Field Scout mode.
+                </div>
+
+                <div class="stage-actions symptom-actions">
+                  <button type="button" class="btn-secondary" id="btn-scout-clear">
+                    <span data-i18n="btnClear">Clear Photo</span>
+                  </button>
+                  <button type="button" class="btn-primary" id="btn-run-scout">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="11" cy="11" r="8" />
+                      <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                    </svg>
+                    <span data-i18n="btnRunScout">Scout All Leaves</span>
+                  </button>
+                </div>
+              </div><!-- /#field-scout-view -->
+
+              <!-- MODE 2: No Photo? Diagnose by Symptoms View -->
+              <div class="intake-mode-view symptom-checker-view" id="symptom-checker-view" style="display: none;">
+                <div class="symptom-intro-box">
+                  <strong data-i18n="symptomIntroTitle">No camera or leaf photo? No problem!</strong>
+                  <p data-i18n="symptomIntroSub">Pick your crop below and tap the signs you notice on the leaves to find
+                    the problem and treatment steps.</p>
+                </div>
+
+                <div class="field-group">
+                  <label for="symptom-crop-selector" class="field-label">
+                    <span class="label-text" data-i18n="symptomCropLabel">1. Choose Your Crop</span>
+                    <span class="label-hint" data-i18n="symptomCropHint">Select from all 14 supported crops</span>
+                  </label>
+                  <div class="select-wrapper">
+                    <select id="symptom-crop-selector" class="form-select">
+                      <option value="Tomato" selected>Tomato</option>
+                      <option value="Corn (Maize)">Corn (Maize)</option>
+                      <option value="Potato">Potato</option>
+                      <option value="Apple">Apple</option>
+                      <option value="Bell Pepper">Bell Pepper</option>
+                      <option value="Grape">Grape</option>
+                      <option value="Peach">Peach</option>
+                      <option value="Cherry">Cherry</option>
+                      <option value="Strawberry">Strawberry</option>
+                      <option value="Squash">Squash</option>
+                      <option value="Orange (Citrus)">Orange (Citrus)</option>
+                      <option value="Soybean">Soybean</option>
+                      <option value="Blueberry">Blueberry</option>
+                      <option value="Raspberry">Raspberry</option>
+                    </select>
+                    <div class="select-arrow" aria-hidden="true">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5">
+                        <polyline points="6 9 12 15 18 9" />
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <div class="field-label">
+                    <span class="label-text" data-i18n="symptomPickLabel">2. What Do You See on the Leaves?</span>
+                    <span class="label-hint" data-i18n="symptomPickHint">Tap one or more matching signs</span>
+                  </div>
+                  <div class="symptom-chips-grid" id="symptom-chips-container">
+                    <!-- Dynamically populated for selected crop -->
+                  </div>
+                  <div class="symptom-validation-msg" id="symptom-validation-msg" style="display: none;" role="alert"
+                    data-i18n="symptomSelectOne">
+                    Please tap at least one symptom you see on the plant.
+                  </div>
+                </div>
+
+                <div class="stage-actions symptom-actions">
+                  <button type="button" class="btn-secondary" id="btn-clear-symptoms">
+                    <span data-i18n="btnClearSymptoms">Clear Selection</span>
+                  </button>
+                  <button type="button" class="btn-primary" id="btn-symptom-diagnose">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M9 11l3 3L22 4" />
+                      <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+                    </svg>
+                    <span data-i18n="btnFindProblemCure">Find Problem &amp; Cure</span>
+                  </button>
+                </div>
+              </div><!-- /#symptom-checker-view -->
+
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN: Direct Farmer-Friendly Diagnosis Result Card -->
+          <div class="panel dossier-panel" id="printable-diagnosis-panel" aria-labelledby="dossier-title">
+            <div class="panel-header">
+              <div class="panel-header-title">
+                <svg class="panel-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" />
+                  <polyline points="14 2 14 8 20 8" />
+                  <path d="m9 15 2 2 4-4" />
+                </svg>
+                <h2 id="dossier-title" data-i18n="resultHeaderTitle">Diagnosis Result</h2>
+              </div>
+              <span class="panel-badge" data-i18n="actionPlanBadge">Field Action Plan</span>
+            </div>
+
+            <div class="panel-body">
+
+              <!-- State 1: Ready / Empty State -->
+              <div class="clinical-empty-state" id="empty-state">
+                <div class="empty-icon-shield">
+                  <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+                    <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+                  </svg>
+                </div>
+                <h3 class="empty-heading" data-i18n="emptyHeading">Ready to Check Your Plant</h3>
+                <p class="empty-copy" data-i18n="emptyCopy">Take a photo, upload a leaf picture, or tap one of the
+                  sample leaves on the left to see the plant, problem, and simple care steps.</p>
+                <div class="empty-steps">
+                  <div class="step-item"><span class="step-num">1</span> <span data-i18n="step1">Add a clear leaf
+                      photo</span></div>
+                  <div class="step-arrow">&rarr;</div>
+                  <div class="step-item"><span class="step-num">2</span> <span data-i18n="step2">Auto-detect plant &amp;
+                      problem</span></div>
+                  <div class="step-arrow">&rarr;</div>
+                  <div class="step-item"><span class="step-num">3</span> <span data-i18n="step3">Get cure &amp;
+                      prevention steps</span></div>
+                </div>
+              </div>
+
+              <!-- State 2: Checking Leaf Loading State -->
+              <div class="clinical-loading-state" id="loading-state" style="display: none;">
+                <div class="clinical-spinner"></div>
+                <h3 class="loading-heading" data-i18n="loadingHeading">Checking Your Leaf Photo...</h3>
+                <p class="loading-copy" data-i18n="loadingCopy">Identifying the plant and checking for signs of disease
+                  or pest damage.</p>
+              </div>
+
+              <!-- State 2B: Non-Leaf Photo Guard State -->
+              <div class="no-leaf-state" id="no-leaf-state" style="display: none;" role="alert">
+                <div class="no-leaf-icon-circle" aria-hidden="true">
+                  <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+                    <line x1="2" y1="2" x2="22" y2="22" />
+                  </svg>
+                </div>
+                <h3 class="no-leaf-heading" data-i18n="noLeafHeading">No Leaf Detected in Photo</h3>
+                <p class="no-leaf-copy" data-i18n="noLeafCopy">
+                  This image does not appear to show a clear plant leaf (for example, a selfie, wall, or object).
+                  Please upload a close-up photo of a single leaf in good daylight, or diagnose your plant without a
+                  photo.
+                </p>
+                <div class="no-leaf-actions">
+                  <button type="button" class="btn-primary" id="btn-switch-to-symptoms">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M9 11l3 3L22 4" />
+                      <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+                    </svg>
+                    <span data-i18n="btnCheckBySymptomsInstead">Check by Symptoms Instead</span>
+                  </button>
+                  <button type="button" class="btn-secondary" id="btn-try-another-photo">
+                    <span data-i18n="btnTryAnotherPhoto">Try Another Photo</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- State 3: Direct "Plant + Problem" Diagnosis Result Card (Zero Percentages) -->
+              <div class="clinical-dossier-display" id="diagnosis-display" style="display: none;">
+                <div class="dossier-card" id="primary-card">
+
+                  <!-- Print-Only Header (visible only when saving/printing PDF) -->
+                  <div class="print-report-header">
+                    <div class="print-brand">
+                      <strong>SmartCrop AI</strong> &mdash; <span data-i18n="resultHeaderTitle">Diagnosis Result</span>
+                    </div>
+                    <div class="print-date"><span data-i18n="printDateLabel">Report Date</span>: <span
+                        id="print-date-val"></span></div>
+                  </div>
+
+                  <!-- Print-Only Leaf Snapshot -->
+                  <div class="print-leaf-wrap" id="print-leaf-wrap">
+                    <img id="print-leaf-img" src="" alt="Scanned Leaf">
+                  </div>
+
+                  <!-- Batch Multi-Leaf Field Scout Health Summary Banner -->
+                  <div class="scout-summary-banner" id="scout-summary-banner" style="display: none;">
+                    <div class="scout-summary-top">
+                      <span class="scout-summary-pill" data-i18n="scoutSummaryTag">Field Scout Summary</span>
+                      <strong class="scout-summary-headline" id="scout-summary-headline">--</strong>
+                    </div>
+                    <p class="scout-summary-advice" id="scout-summary-advice">--</p>
+                    <div class="scout-thumbs-strip" id="scout-thumbs-strip" role="list"
+                      aria-label="Scanned field scout leaves"></div>
+                  </div>
+
+                  <!-- Sticky Diagnosis Summary Header with Quick Action Pills -->
+                  <div class="diagnosis-hero-box sticky-diagnosis-header">
+                    <div class="diagnosis-status-row sticky-top-row">
+                      <div class="status-indicator" id="res-status-tag">
+                        <span class="status-dot" id="res-status-icon">&bull;</span>
+                        <span class="status-label" id="res-status-text">Disease Detected</span>
+                      </div>
+
+                      <div class="sticky-action-pills">
+                        <button type="button" class="btn-voice-readout action-pill-btn" id="btn-voice-readout"
+                          aria-pressed="false">
+                          <svg class="voice-icon-speaker" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                            <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                            <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+                          </svg>
+                          <svg class="voice-icon-stop" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"
+                            style="display: none;">
+                            <rect x="5" y="5" width="14" height="14" rx="2" />
+                          </svg>
+                          <span id="btn-voice-label" data-i18n="btnListen">Listen / सुनें</span>
+                        </button>
+
+                        <button type="button" class="btn-print-report action-pill-btn" id="btn-print-report">
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6 9 6 2 18 2 18 9" />
+                            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+                            <rect width="12" height="8" x="6" y="14" />
+                          </svg>
+                          <span data-i18n="btnPrintShort">Print Report</span>
+                        </button>
+
+                        <button type="button" class="btn-share-summary action-pill-btn" id="btn-share-summary">
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="18" cy="5" r="3" />
+                            <circle cx="6" cy="12" r="3" />
+                            <circle cx="18" cy="19" r="3" />
+                            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+                            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+                          </svg>
+                          <span id="btn-share-label" data-i18n="btnShareSummary">Share Summary</span>
+                        </button>
+                      </div>
+                    </div>
+
+                    <div class="two-answers-grid">
+                      <div class="answer-tile">
+                        <span class="answer-label" data-i18n="labelPlant">Plant Identified</span>
+                        <strong class="answer-value plant" id="res-plant-name">Tomato</strong>
+                      </div>
+                      <div class="answer-tile">
+                        <span class="answer-label" data-i18n="labelProblem">Problem / Condition</span>
+                        <strong class="answer-value problem" id="res-problem-name">Early Blight</strong>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- 3-Tab Action Plan Navigation -->
+                  <div class="result-action-tabs" role="tablist" aria-label="Diagnosis action plan sections">
+                    <button type="button" class="result-tab-btn active" id="rtab-btn-cure" role="tab"
+                      aria-selected="true" aria-controls="rtab-panel-cure" data-result-tab="cure">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                        <polyline points="9 12 11 14 15 10" />
+                      </svg>
+                      <span data-i18n="rtabCure">Cure &amp; Spray Plan</span>
+                    </button>
+                    <button type="button" class="result-tab-btn" id="rtab-btn-damage" role="tab" aria-selected="false"
+                      aria-controls="rtab-panel-damage" data-result-tab="damage">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+                        <circle cx="12" cy="12" r="3" />
+                      </svg>
+                      <span data-i18n="rtabDamage">Damage &amp; AI X-Ray</span>
+                    </button>
+                    <button type="button" class="result-tab-btn" id="rtab-btn-weather" role="tab" aria-selected="false"
+                      aria-controls="rtab-panel-weather" data-result-tab="weather">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2v2" />
+                        <path d="m4.93 4.93 1.41 1.41" />
+                        <path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z" />
+                      </svg>
+                      <span data-i18n="rtabWeather">Weather &amp; Prevention</span>
+                    </button>
+                  </div>
+
+                  <!-- TAB PANEL 1: Cure & Spray Plan -->
+                  <div class="result-tab-panel active" id="rtab-panel-cure" role="tabpanel"
+                    aria-labelledby="rtab-btn-cure">
+                    <div class="care-cards-stack">
+                      <!-- Card 1: What to Look For (Symptoms) -->
+                      <div class="care-card symptoms">
+                        <div class="care-card-header">
+                          <span class="care-card-icon" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                              stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                              <circle cx="11" cy="11" r="8" />
+                              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                            </svg>
+                          </span>
+                          <h4 data-i18n="secSymptoms">What to Look For (Symptoms)</h4>
+                        </div>
+                        <div class="care-card-body" id="res-symptoms">--</div>
+                      </div>
+
+                      <!-- Card 2: Immediate Cure & Treatment -->
+                      <div class="care-card cure" id="cure-card">
+                        <div class="care-card-header">
+                          <span class="care-card-icon" id="cure-icon-box" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                              stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                              <polyline points="9 12 11 14 15 10" />
+                            </svg>
+                          </span>
+                          <h4 id="cure-card-title" data-i18n="secCure">Immediate Cure &amp; Treatment</h4>
+                        </div>
+                        <div class="care-card-body" id="res-management">--</div>
+                      </div>
+
+                      <!-- Card 2B: Interactive Day 1 -> Week 2 Recovery Timeline & Spray Mix Calculator -->
+                      <div class="recovery-timeline-card" id="recovery-timeline-card">
+                        <div class="timeline-card-header">
+                          <div class="timeline-title-group">
+                            <span class="care-card-icon" aria-hidden="true">
+                              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                                <line x1="16" y1="2" x2="16" y2="6" />
+                                <line x1="8" y1="2" x2="8" y2="6" />
+                                <line x1="3" y1="10" x2="21" y2="10" />
+                              </svg>
+                            </span>
+                            <h4 data-i18n="timelineHeading">Day 1 &rarr; Week 2 Recovery Timeline</h4>
+                          </div>
+                          <span class="badge-green" id="timeline-progress-badge">0 / 3</span>
+                        </div>
+
+                        <div class="timeline-steps-list" id="timeline-steps-list">
+                          <!-- Step 1: Day 1 -->
+                          <div class="timeline-step-card" data-tstep="day1">
+                            <button type="button" class="timeline-check-btn" id="tstep-btn-day1" data-tstep-btn="day1"
+                              aria-pressed="false">
+                              <span class="tstep-check-box" aria-hidden="true">&#10003;</span>
+                              <div class="tstep-copy">
+                                <div class="tstep-head-row">
+                                  <span class="tstep-day-pill" data-i18n="tDay1Badge">Day 1</span>
+                                  <strong data-i18n="tDay1Title">Immediate Action</strong>
+                                </div>
+                                <p id="tstep-day1-desc" data-i18n="tDay1DescDisease">Prune heavily spotted leaves into a
+                                  sealed bag and isolate affected plants to halt spore spread.</p>
+                              </div>
+                            </button>
+                          </div>
+
+                          <!-- Step 2: Day 2-3 + Compact Spray Mix Calculator -->
+                          <div class="timeline-step-card" data-tstep="day2">
+                            <button type="button" class="timeline-check-btn" id="tstep-btn-day2" data-tstep-btn="day2"
+                              aria-pressed="false">
+                              <span class="tstep-check-box" aria-hidden="true">&#10003;</span>
+                              <div class="tstep-copy">
+                                <div class="tstep-head-row">
+                                  <span class="tstep-day-pill" data-i18n="tDay2Badge">Day 2–3</span>
+                                  <strong data-i18n="tDay2Title">Targeted Treatment</strong>
+                                </div>
+                                <p id="tstep-day2-desc" data-i18n="tDay2DescDisease">Apply the recommended organic or
+                                  fungicide/bactericide spray early morning on calm dry foliage.</p>
+                              </div>
+                            </button>
+
+                            <!-- Embedded Compact Spray Mix Calculator -->
+                            <div class="spray-calc-box" id="spray-calc-box">
+                              <div class="spray-calc-header">
+                                <strong data-i18n="sprayCalcTitle">Spray Mix Calculator</strong>
+                                <span class="spray-calc-sub" data-i18n="sprayCalcSub">Adjust tank size or field
+                                  area</span>
+                              </div>
+                              <div class="spray-calc-controls">
+                                <input type="number" id="spray-amount-input" class="spray-amount-input" value="15"
+                                  min="0.5" max="1000" step="0.5" aria-label="Tank size or field area">
+                                <select id="spray-unit-select" class="spray-unit-select" aria-label="Unit">
+                                  <option value="liters" data-i18n="sprayUnitLiters">Liters (Knapsack Pump)</option>
+                                  <option value="acres" data-i18n="sprayUnitAcres">Acres</option>
+                                  <option value="bigha" data-i18n="sprayUnitBigha">Bigha</option>
+                                </select>
+                              </div>
+                              <div class="spray-calc-output" id="spray-calc-output">--</div>
+                              <div class="spray-calc-note" data-i18n="sprayCalcDisclaimer">Always verify exact
+                                concentration on your product label before mixing.</div>
+                            </div>
+                          </div>
+
+                          <!-- Step 3: Day 7 -->
+                          <div class="timeline-step-card" data-tstep="day7">
+                            <button type="button" class="timeline-check-btn" id="tstep-btn-day7" data-tstep-btn="day7"
+                              aria-pressed="false">
+                              <span class="tstep-check-box" aria-hidden="true">&#10003;</span>
+                              <div class="tstep-copy">
+                                <div class="tstep-head-row">
+                                  <span class="tstep-day-pill" data-i18n="tDay7Badge">Day 7</span>
+                                  <strong data-i18n="tDay7Title">Follow-Up Check</strong>
+                                </div>
+                                <p id="tstep-day7-desc" data-i18n="tDay7DescDisease">Re-scan a fresh upper leaf to
+                                  confirm spread has stopped; repeat protective spray on Day 10–14 only if new spots
+                                  appear.</p>
+                              </div>
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Card 3: Safe Care Steps -->
+                      <div class="care-card safe-care">
+                        <div class="care-card-header">
+                          <span class="care-card-icon" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                              stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                              <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z" />
+                              <path d="m9 12 2 2 4-4" />
+                            </svg>
+                          </span>
+                          <h4 data-i18n="secSafeCare">Safe Care &amp; Spraying Steps</h4>
+                        </div>
+                        <div class="care-card-body" id="res-safe-care">--</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- TAB PANEL 2: Damage & AI X-Ray -->
+                  <div class="result-tab-panel" id="rtab-panel-damage" role="tabpanel"
+                    aria-labelledby="rtab-btn-damage">
+
+                    <!-- Interactive Split-Screen Before / After AI X-Ray Slider Card -->
+                    <div class="xray-card" id="xray-card" style="display: none;">
+                      <div class="xray-card-header">
+                        <div class="xray-title-group">
+                          <span class="xray-icon" aria-hidden="true">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                              stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                              <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+                              <circle cx="12" cy="12" r="3" />
+                            </svg>
+                          </span>
+                          <h4 data-i18n="xrayHeading">Leaf Visual Inspection</h4>
+                        </div>
+                        <span class="xray-drag-hint" data-i18n="xrayDragHint">Drag slider to peel X-Ray</span>
+                      </div>
+
+                      <div class="xray-stage">
+                        <div class="xray-compare-canvas" id="xray-compare-canvas" style="--split-pos: 50%;">
+                          <!-- Underneath Layer: Grad-CAM AI X-Ray Overlay -->
+                          <img id="xray-overlay-img" class="xray-image xray-base-img" src=""
+                            alt="AI X-Ray infected regions heatmap">
+                          <!-- Top Clipped Layer: Original Uploaded Leaf -->
+                          <img id="xray-original-img" class="xray-image xray-top-img" src="" alt="Original leaf photo">
+                          <!-- Corner Badges -->
+                          <span class="xray-corner-tag left" data-i18n="xrayTagOriginal">Original</span>
+                          <span class="xray-corner-tag right" data-i18n="xrayTagXray">AI X-Ray</span>
+                          <!-- Vertical Curtain Divider + Handle -->
+                          <div class="xray-divider-line" id="xray-divider-line" aria-hidden="true">
+                            <div class="xray-divider-handle">
+                              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="15 18 9 12 15 6" />
+                              </svg>
+                              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="9 18 15 12 9 6" />
+                              </svg>
+                            </div>
+                          </div>
+                          <!-- Interactive Range Input Overlay -->
+                          <input type="range" id="xray-split-slider" class="xray-range-overlay" min="0" max="100"
+                            value="50" aria-label="Slide to compare Original Leaf and AI X-Ray heatmap">
+                        </div>
+                      </div>
+
+                      <div class="xray-quick-bar">
+                        <div class="xray-toggle-group" role="group" aria-label="Quick X-Ray presets">
+                          <button type="button" class="xray-toggle-btn" id="btn-view-original"
+                            data-i18n="btnOriginal100">100% Original</button>
+                          <button type="button" class="xray-toggle-btn active" id="btn-view-split"
+                            data-i18n="btnSplit50">50 / 50 Split</button>
+                          <button type="button" class="xray-toggle-btn" id="btn-view-xray" data-i18n="btnXray100">100%
+                            X-Ray</button>
+                        </div>
+
+                        <div class="xray-legend" id="xray-legend">
+                          <span class="xray-legend-text" data-i18n="xrayLegendLow">Normal Leaf</span>
+                          <span class="xray-legend-gradient" aria-hidden="true"></span>
+                          <span class="xray-legend-text hot" data-i18n="xrayLegendHigh">Infected Hotspot</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Side-by-Side "Healthy Reference Leaf" Comparison Card -->
+                    <div class="healthy-ref-card" id="healthy-ref-card" style="display: none;">
+                      <div class="healthy-ref-header">
+                        <div class="xray-title-group">
+                          <span class="xray-icon" aria-hidden="true">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                              stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                              <path
+                                d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+                              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+                            </svg>
+                          </span>
+                          <h4 data-i18n="healthyRefHeading">Healthy Reference Leaf Comparison</h4>
+                        </div>
+                        <span class="badge-green" id="healthy-ref-match-badge" data-i18n="healthyRefBadge">Healthy
+                          Reference</span>
+                      </div>
+
+                      <div class="healthy-ref-grid">
+                        <div class="healthy-ref-pane">
+                          <span class="ref-pane-label" data-i18n="healthyRefScanned">Your Scanned Leaf</span>
+                          <div class="ref-img-box">
+                            <img id="healthy-ref-scanned-img" src="" alt="Your scanned leaf">
+                          </div>
+                        </div>
+                        <div class="healthy-ref-pane is-healthy">
+                          <span class="ref-pane-label healthy" id="healthy-ref-target-label"
+                            data-i18n="healthyRefTarget">Healthy Reference Leaf</span>
+                          <div class="ref-img-box">
+                            <img id="healthy-ref-target-img" src="/static/samples/sample_pepper_healthy.jpg"
+                              alt="Healthy reference leaf">
+                          </div>
+                        </div>
+                      </div>
+
+                      <p class="healthy-ref-traits" id="healthy-ref-traits">--</p>
+                    </div>
+
+                    <!-- Side-by-Side Circular Gauge Meter + Expressive Plant Mood Mascot -->
+                    <div class="severity-card" id="severity-card">
+                      <div class="severity-card-top">
+                        <div class="severity-title-group">
+                          <span class="severity-icon" aria-hidden="true">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                              stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                              <circle cx="12" cy="12" r="9" />
+                              <path d="M12 7v5l3 2" />
+                            </svg>
+                          </span>
+                          <h4 data-i18n="severityHeading">Leaf Damage Severity</h4>
+                        </div>
+                        <span class="severity-stage-badge" id="severity-stage-badge">--</span>
+                      </div>
+
+                      <div class="severity-visual-grid">
+                        <!-- Left: Circular Radial Gauge Meter (Donut Ring) -->
+                        <div class="gauge-panel">
+                          <div class="radial-gauge-wrap" role="img" aria-label="Leaf damage severity gauge">
+                            <svg class="radial-gauge-svg" viewBox="0 0 140 140" width="144" height="144">
+                              <circle class="gauge-track" cx="70" cy="70" r="56" fill="none" stroke-width="12" />
+                              <circle class="gauge-progress" id="severity-gauge-arc" cx="70" cy="70" r="56" fill="none"
+                                stroke-width="12" stroke-linecap="round" stroke-dasharray="351.86"
+                                stroke-dashoffset="351.86" transform="rotate(-90 70 70)" />
+                            </svg>
+                            <div class="gauge-center-copy">
+                              <strong class="gauge-center-title" id="gauge-stage-title">--</strong>
+                              <span class="gauge-center-sub" id="gauge-stage-sub"></span>
+                            </div>
+                          </div>
+                          <div class="gauge-legend-dots" aria-hidden="true">
+                            <span class="gdot healthy" data-i18n="stageTickHealthy">Healthy</span>
+                            <span class="gdot early" data-i18n="stageTickEarly">Early Stage</span>
+                            <span class="gdot moderate" data-i18n="stageTickModerate">Moderate</span>
+                            <span class="gdot severe" data-i18n="stageTickSevere">Severe</span>
+                          </div>
+                        </div>
+
+                        <!-- Right: Expressive Plant Mood Mascot (Happy vs. Sad) -->
+                        <div class="mascot-panel mood-healthy" id="plant-mascot-panel">
+                          <!-- Happy Smiling Sprout Mascot (Healthy Plant) -->
+                          <div class="mascot-svg-wrap" id="mascot-happy-svg">
+                            <svg viewBox="0 0 140 130" width="128" height="118" aria-label="Happy healthy plant mascot">
+                              <circle cx="70" cy="64" r="50" fill="#DCFCE7" opacity="0.75" />
+                              <path d="M26 30l2.2 4.8L33 37l-4.8 2.2L26 44l-2.2-4.8L19 37l4.8-2.2z" fill="#4ADE80" />
+                              <path d="M114 26l1.8 3.8 3.8 1.8-3.8 1.8-1.8 3.8-1.8-3.8-3.8-1.8 3.8-1.8z"
+                                fill="#FACC15" />
+                              <path d="M46 92h48l-5 24a6 6 0 0 1-5.9 5H56.9a6 6 0 0 1-5.9-5l-5-24z" fill="#D97706" />
+                              <rect x="42" y="85" width="56" height="10" rx="4" fill="#EA580C" />
+                              <ellipse cx="70" cy="87" rx="22" ry="3.5" fill="#78350F" opacity="0.45" />
+                              <path d="M70 86V62" stroke="#15803D" stroke-width="5" stroke-linecap="round" />
+                              <path d="M68 74C52 72 44 61 48 52c10 1 18 9 20 22z" fill="#4ADE80" />
+                              <path d="M72 72C88 70 96 59 92 50c-10 1-18 9-20 22z" fill="#22C55E" />
+                              <path d="M70 16C94 18 104 38 96 58c-5 12-16 18-26 18S49 70 44 58C36 38 46 18 70 16z"
+                                fill="#22C55E" stroke="#15803D" stroke-width="2.5" />
+                              <path d="M68 22c-12 3-18 14-17 24" stroke="#86EFAC" stroke-width="3"
+                                stroke-linecap="round" fill="none" opacity="0.8" />
+                              <circle cx="59" cy="48" r="3.8" fill="#14532D" />
+                              <circle cx="81" cy="48" r="3.8" fill="#14532D" />
+                              <circle cx="60.3" cy="46.7" r="1.3" fill="#FFFFFF" />
+                              <circle cx="82.3" cy="46.7" r="1.3" fill="#FFFFFF" />
+                              <ellipse cx="52" cy="54" rx="4.5" ry="2.6" fill="#FB7185" opacity="0.55" />
+                              <ellipse cx="88" cy="54" rx="4.5" ry="2.6" fill="#FB7185" opacity="0.55" />
+                              <path d="M61 56c3 5.5 15 5.5 18 0" stroke="#14532D" stroke-width="3"
+                                stroke-linecap="round" fill="none" />
+                            </svg>
+                          </div>
+
+                          <!-- Sad Worried Drooping Leaf Mascot (Disease Detected) -->
+                          <div class="mascot-svg-wrap" id="mascot-sad-svg" style="display: none;">
+                            <svg viewBox="0 0 140 130" width="128" height="118"
+                              aria-label="Worried plant mascot needing care">
+                              <circle cx="70" cy="64" r="50" fill="#FEE2E2" opacity="0.72" />
+                              <path d="M46 92h48l-5 24a6 6 0 0 1-5.9 5H56.9a6 6 0 0 1-5.9-5l-5-24z" fill="#B45309" />
+                              <rect x="42" y="85" width="56" height="10" rx="4" fill="#C2410C" />
+                              <ellipse cx="70" cy="87" rx="22" ry="3.5" fill="#78350F" opacity="0.45" />
+                              <path d="M70 86C69 75 64 70 62 63" stroke="#65A30D" stroke-width="5"
+                                stroke-linecap="round" fill="none" />
+                              <path d="M65 76C50 78 42 86 44 92c10-2 17-7 21-16z" fill="#84CC16" />
+                              <path d="M72 77C86 80 94 87 92 93c-10-2-16-7-20-16z" fill="#A3B146" />
+                              <g transform="rotate(-8 70 50)">
+                                <path d="M70 18C93 21 102 40 94 60c-5 11-15 17-25 17S49 71 44 60C36 40 47 21 70 18z"
+                                  fill="#84A942" stroke="#4D7C0F" stroke-width="2.5" />
+                                <circle cx="84" cy="36" r="5" fill="#92400E" opacity="0.45" />
+                                <g transform="rotate(24 81 36)">
+                                  <rect x="70" y="31" width="22" height="10" rx="4.5" fill="#FDE68A" stroke="#D97706"
+                                    stroke-width="1.4" />
+                                  <rect x="77" y="32" width="8" height="8" rx="1.5" fill="#FEF3C7" />
+                                  <circle cx="74" cy="36" r="0.9" fill="#B45309" />
+                                  <circle cx="88" cy="36" r="0.9" fill="#B45309" />
+                                </g>
+                                <path d="M53 44l8-3" stroke="#365314" stroke-width="2.4" stroke-linecap="round" />
+                                <path d="M85 44l-8-3" stroke="#365314" stroke-width="2.4" stroke-linecap="round" />
+                                <circle cx="59" cy="51" r="3.6" fill="#1F2937" />
+                                <circle cx="79" cy="51" r="3.6" fill="#1F2937" />
+                                <circle cx="60" cy="49.8" r="1.2" fill="#FFFFFF" />
+                                <circle cx="80" cy="49.8" r="1.2" fill="#FFFFFF" />
+                                <path d="M49 52c0 0-3.5 5-3.5 7.2a3.5 3.5 0 0 0 7 0C52.5 57 49 52 49 52z" fill="#38BDF8"
+                                  stroke="#0284C7" stroke-width="1" />
+                                <path d="M61 63c3.5-4.5 12.5-4.5 16 0" stroke="#1F2937" stroke-width="2.8"
+                                  stroke-linecap="round" fill="none" />
+                              </g>
+                            </svg>
+                          </div>
+
+                          <span class="mascot-mood-badge mood-healthy" id="mascot-mood-badge"
+                            data-i18n="mascotHealthy">Healthy &amp; Happy!</span>
+                        </div>
+                      </div>
+
+                      <p class="severity-urgency-box" id="severity-urgency-note">--</p>
+                    </div>
+                  </div>
+
+                  <!-- TAB PANEL 3: Weather & Prevention -->
+                  <div class="result-tab-panel" id="rtab-panel-weather" role="tabpanel"
+                    aria-labelledby="rtab-btn-weather">
+                    <!-- Live Weather-Based Outbreak Risk Alert (Open-Meteo, No API Key) -->
+                    <div class="weather-risk-card" id="weather-risk-card">
+                      <div class="weather-card-top">
+                        <div class="weather-title-group">
+                          <span class="weather-icon" aria-hidden="true">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                              stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                              <path d="M12 2v2" />
+                              <path d="m4.93 4.93 1.41 1.41" />
+                              <path d="M20 12h2" />
+                              <path d="m19.07 4.93-1.41 1.41" />
+                              <path d="M15.947 12.65a4 4 0 0 0-5.925-4.128" />
+                              <path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z" />
+                            </svg>
+                          </span>
+                          <h4 data-i18n="weatherHeading">Local Weather Spread Risk</h4>
+                        </div>
+                        <span class="weather-risk-badge" id="weather-risk-badge" style="display: none;">--</span>
+                      </div>
+
+                      <div class="weather-controls-row">
+                        <input type="text" id="weather-city-input" class="weather-city-input"
+                          placeholder="Enter city or town (e.g., Greater Noida, Delhi, Bhopal)"
+                          data-i18n-placeholder="weatherPlaceholder" aria-label="Enter city or town">
+                        <button type="button" class="btn-weather-check" id="btn-check-weather" data-i18n="btnCheckRisk">
+                          Check Risk
+                        </button>
+                        <button type="button" class="btn-weather-locate" id="btn-use-location">
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                            <circle cx="12" cy="10" r="3" />
+                          </svg>
+                          <span data-i18n="btnUseLocation">Use My Location</span>
+                        </button>
+                      </div>
+
+                      <div class="weather-status-msg" id="weather-status-msg" data-i18n="weatherPrompt">
+                        Enter your city/village or tap "Use My Location" to check if today's live weather speeds up
+                        disease spread.
+                      </div>
+
+                      <div class="weather-result-box" id="weather-result-box" style="display: none;">
+                        <div class="weather-location-row">
+                          <span class="weather-location-pin" aria-hidden="true">&#128205;</span>
+                          <strong id="weather-location-label">--</strong>
+                          <span class="weather-live-pill" data-i18n="weatherLiveTag">Live Weather</span>
+                        </div>
+
+                        <div class="weather-metrics-grid">
+                          <div class="weather-metric-tile">
+                            <span class="weather-metric-label" data-i18n="weatherTempLabel">Temperature</span>
+                            <strong class="weather-metric-val" id="weather-temp-val">--</strong>
+                          </div>
+                          <div class="weather-metric-tile">
+                            <span class="weather-metric-label" data-i18n="weatherHumidityLabel">Humidity</span>
+                            <strong class="weather-metric-val" id="weather-humidity-val">--</strong>
+                          </div>
+                          <div class="weather-metric-tile">
+                            <span class="weather-metric-label" data-i18n="weatherRainLabel">Rain Chance</span>
+                            <strong class="weather-metric-val" id="weather-rain-val">--</strong>
+                          </div>
+                        </div>
+
+                        <p class="weather-action-tip" id="weather-action-tip">--</p>
+                      </div>
+                    </div>
+
+                    <!-- Long-Term Prevention Tips -->
+                    <div class="care-card prevention">
+                      <div class="care-card-header">
+                        <span class="care-card-icon" aria-hidden="true">
+                          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                            <path
+                              d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+                            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+                          </svg>
+                        </span>
+                        <h4 data-i18n="secPrevention">Long-Term Prevention Tips</h4>
+                      </div>
+                      <div class="care-card-body" id="res-prevention">--</div>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Collapsible "My Farm Log" Scan History with Plot Tags & CSV Export -->
+        <details class="card recent-scans-card" id="recent-scans-card">
+          <summary class="recent-scans-summary">
+            <div class="recent-scans-left">
+              <span class="recent-scans-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                  <line x1="16" y1="13" x2="8" y2="13" />
+                  <line x1="16" y1="17" x2="8" y2="17" />
+                </svg>
+              </span>
+              <div>
+                <h3 class="recent-scans-title" data-i18n="farmLogTitle">My Farm Log</h3>
+                <p class="recent-scans-sub" data-i18n="farmLogSub">Saved plant checks on this device with plot tags
+                  &amp; CSV export</p>
+              </div>
+            </div>
+            <div class="recent-scans-right">
+              <span class="badge-soft" id="farm-log-tally" style="display: none;">0 Healthy &bull; 0 Infected</span>
+              <span class="badge-green" id="recent-scans-count">0 saved</span>
+              <button type="button" class="btn-export-csv" id="btn-export-csv" style="display: none;">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                <span data-i18n="btnExportCsv">Export CSV</span>
+              </button>
+              <button type="button" class="btn-clear-history" id="btn-clear-history" style="display: none;"
+                data-i18n="recentClear">Clear</button>
+              <span class="recent-chevron" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+              </span>
+            </div>
+          </summary>
+
+          <div class="farm-log-toolbar">
+            <label for="farm-plot-input" class="farm-plot-label" data-i18n="farmPlotLabel">Active Plot Tag:</label>
+            <input type="text" id="farm-plot-input" class="farm-plot-input"
+              placeholder="e.g., North Plot, Polyhouse 1, Field B" data-i18n-placeholder="farmPlotPlaceholder">
+          </div>
+
+          <div class="recent-scans-body" id="recent-scans-list">
+            <div class="recent-scans-empty" data-i18n="farmLogEmpty">
+              No scans logged yet. Run a leaf scan, Field Scout, or Symptom Check to build your offline Farm Log.
+            </div>
+          </div>
+        </details>
+
+        <!-- Plain-Language Photo Tips Strip -->
+        <div class="card sop-strip-card">
+          <div class="card-section-header">
+            <h3 data-i18n="tipsHeading">Tips for Best Photo Results</h3>
+            <span class="badge-soft" data-i18n="tipsBadge">Simple Guide</span>
+          </div>
+          <div class="sop-grid">
+            <div class="sop-item">
+              <h4 data-i18n="tip1Title">1. One Leaf Close-Up</h4>
+              <p data-i18n="tip1Body">Hold or place one symptomatic leaf flat against a plain surface so the leaf fills
+                most of the photo.</p>
+            </div>
+            <div class="sop-item">
+              <h4 data-i18n="tip2Title">2. Good Natural Light</h4>
+              <p data-i18n="tip2Body">Take photos in bright daylight without harsh shadows or blur for the clearest
+                plant check.</p>
+            </div>
+            <div class="sop-item">
+              <h4 data-i18n="tip3Title">3. Auto-Detect Works First</h4>
+              <p data-i18n="tip3Body">Leave the crop menu on Auto-Detect. Only choose a crop manually if you want to
+                narrow down the check.</p>
+            </div>
+            <div class="sop-item">
+              <h4 data-i18n="tip4Title">4. Safe Spraying</h4>
+              <p data-i18n="tip4Body">Always confirm severe outbreaks with your local agriculture advisor before
+                applying strong chemical sprays.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           TAB 1B: SEARCHABLE CROP & DISEASE LIBRARY (Offline-Ready)
+           ================================================================ -->
+      <section class="tab-section" id="tab-library" role="tabpanel" aria-labelledby="nav-tab-library">
+        <header class="page-header-card">
+          <div class="page-header-copy">
+            <span class="section-eyebrow" data-i18n="libraryEyebrow">Offline Agronomy Handbook</span>
+            <h1 class="page-title" data-i18n="libraryTitle">Crop &amp; Disease Library</h1>
+            <p class="page-subtitle" data-i18n="librarySubtitle">Search all 14 supported crops and 38 plant conditions
+              anytime—even offline—to read visual symptoms, immediate cures, and prevention steps without uploading a
+              photo.</p>
+          </div>
+          <div class="header-specs-strip">
+            <div class="header-spec-item">
+              <span class="spec-label" data-i18n="librarySpecCrops">Crops</span>
+              <span class="spec-value">14</span>
+            </div>
+            <div class="header-spec-item">
+              <span class="spec-label" data-i18n="librarySpecConditions">Conditions</span>
+              <span class="spec-value">38</span>
+            </div>
+          </div>
+        </header>
+
+        <div class="card library-controls-card">
+          <div class="library-filter-bar">
+            <div class="catalog-search-wrapper library-search-box">
+              <svg class="search-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+              <input type="text" id="library-search-input" class="catalog-search-input"
+                placeholder="Search crop, disease, or symptom (e.g., Blight, Rust, Tomato)..."
+                data-i18n-placeholder="librarySearchPlaceholder">
+            </div>
+
+            <div class="select-wrapper library-crop-select-wrap">
+              <select id="library-crop-filter" class="form-select">
+                <option value="all" data-i18n="libraryAllCrops">All 14 Crops</option>
+              </select>
+              <div class="select-arrow" aria-hidden="true">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="library-status-row">
+            <div class="library-status-pills" id="library-status-pills" role="group"
+              aria-label="Filter by condition type">
+              <button type="button" class="lib-filter-pill active" data-lib-cat="all"
+                data-i18n="libFilterAll">All</button>
+              <button type="button" class="lib-filter-pill" data-lib-cat="fungal"
+                data-i18n="libFilterFungal">Fungal</button>
+              <button type="button" class="lib-filter-pill" data-lib-cat="bacterial"
+                data-i18n="libFilterBacterial">Bacterial</button>
+              <button type="button" class="lib-filter-pill" data-lib-cat="viral" data-i18n="libFilterViral">Viral &amp;
+                Pest</button>
+              <button type="button" class="lib-filter-pill" data-lib-cat="healthy"
+                data-i18n="libFilterHealthy">Healthy</button>
+            </div>
+            <span class="badge-green" id="library-count-badge">38 / 38</span>
+          </div>
+        </div>
+
+        <div class="library-cards-grid" id="library-cards-grid">
+          <!-- Populated from /api/knowledge (and cached offline) -->
+        </div>
+      </section>
+
+      <!-- ================================================================
+           TAB 2: PROJECT OVERVIEW & SDG 2
+           ================================================================ -->
+      <section class="tab-section" id="tab-overview" role="tabpanel" aria-labelledby="nav-tab-overview">
+        <div class="hero-banner-card">
+          <div class="hero-banner-content">
+            <span class="hero-pill">UN Sustainable Development Goal 2 &bull; Zero Hunger</span>
+            <h1 class="hero-title">SmartCrop AI: Precision Foliar Pathology for Sustainable Food Security</h1>
+            <p class="hero-desc">
+              According to the FAO, plant pests and diseases destroy an estimated 20% to 40% of global crop production
+              each year. SmartCrop AI brings rapid, farmer-friendly computer-vision diagnostics directly to growers and
+              extension workers&mdash;enabling early intervention while preventing unnecessary chemical overuse.
+            </p>
+            <div class="hero-actions">
+              <button type="button" class="btn-hero-light" data-goto-tab="detector">Launch Disease Detector
+                &rarr;</button>
+              <button type="button" class="btn-hero-outline" data-goto-tab="evaluation">View Model Evaluation</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span class="kpi-label">Supported Crops</span>
+            <strong class="kpi-value">14</strong>
+            <span class="kpi-note">Major food &amp; orchard species</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Diagnostic Classes</span>
+            <strong class="kpi-value">38</strong>
+            <span class="kpi-note">26 disease/pest + 12 healthy</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Validation Accuracy</span>
+            <strong class="kpi-value">97.00%</strong>
+            <span class="kpi-note">96.12% Macro F1 held-out</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Inference Mode</span>
+            <strong class="kpi-value">5-View TTA</strong>
+            <span class="kpi-note">Direct top-1 plant &amp; condition</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-section-header">
+            <div>
+              <h2>Alignment with UN SDG 2 (Zero Hunger)</h2>
+              <p class="card-subtitle">Connecting lightweight deep learning diagnostics directly to resilient,
+                sustainable agricultural outcomes.</p>
+            </div>
+            <span class="badge-green">SDG 2 Targets</span>
+          </div>
+
+          <div class="three-col-grid">
+            <article class="feature-subcard">
+              <div class="feature-badge">Target 2.3</div>
+              <h3>Smallholder Productivity &amp; Income</h3>
+              <p>Provides instant leaf-level scouting guidance in plain English and Hindi without expensive lab
+                equipment, helping small-scale growers act before outbreaks spread across fields.</p>
+            </article>
+
+            <article class="feature-subcard">
+              <div class="feature-badge">Target 2.4</div>
+              <h3>Sustainable &amp; Resilient Production</h3>
+              <p>Supports targeted, timely interventions by pairing every foliar diagnosis with clear symptoms,
+                practical cure steps, and cultural prevention habits that minimize unnecessary chemical overuse.</p>
+            </article>
+
+            <article class="feature-subcard">
+              <div class="feature-badge">Target 2.a</div>
+              <h3>Accessible Agricultural Innovation</h3>
+              <p>Built on MobileNetV2 with low memory footprint, direct phone camera capture, and printable diagnosis
+                cards designed for rural extension clinics and mobile browsers.</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="two-col-grid">
+          <div class="card">
+            <div class="card-section-header">
+              <h3>End-to-End Diagnostic Approach</h3>
+            </div>
+            <ul class="clean-list">
+              <li><strong>Instant Visual Triage:</strong> Transforms mobile leaf photos (with automatic orientation
+                correction) into direct plant and disease answers.</li>
+              <li><strong>Debiased Crop Aggregation:</strong> Aggregates probabilities at the crop species level with
+                anti-flock protection so multi-class crops like Tomato do not dominate uncertain predictions.</li>
+              <li><strong>Direct Top-1 Diagnosis:</strong> Evaluates 5 multi-scale aspect-preserving TTA views and
+                directly reports the top predicted plant species and condition for every uploaded leaf photo.</li>
+              <li><strong>Plain-Language Agronomy Registry:</strong> Pairs confirmed findings with structured symptoms,
+                immediate cure steps, and prevention tips in English and Hindi.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="card-section-header">
+              <h3>Transparent System Limitations</h3>
+              <span class="badge-amber">Scientific Scope</span>
+            </div>
+            <ul class="clean-list" id="overview-limitations-list">
+              <li>Trained predominantly on single detached leaves photographed under controlled laboratory lighting
+                conditions.</li>
+              <li>May exhibit reduced accuracy on in-the-wild field photos containing heavy soil, weed, or shadow
+                clutter.</li>
+              <li>Operates under a closed-set 38-class assumption covering 14 supported agricultural crops.</li>
+              <li>Functions as a rapid field-scouting decision aid and does not replace accredited agronomic extension
+                or laboratory diagnostics.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           TAB 3: DATASET & EDA
+           ================================================================ -->
+      <section class="tab-section" id="tab-dataset" role="tabpanel" aria-labelledby="nav-tab-dataset">
+        <header class="page-header-card">
+          <div class="page-header-copy">
+            <span class="section-eyebrow">Data Profile &amp; Exploratory Analysis</span>
+            <h1 class="page-title">Dataset &amp; Exploratory Data Analysis (EDA)</h1>
+            <p class="page-subtitle">Class taxonomy, species-level class balance, preprocessing specifications, and live
+              searchable index of all 38 foliar profiles served by SmartCrop AI.</p>
+          </div>
+          <div class="header-specs-strip">
+            <div class="header-spec-item">
+              <span class="spec-label">Dataset Corpus</span>
+              <span class="spec-value">PlantVillage RGB</span>
+            </div>
+            <div class="header-spec-item">
+              <span class="spec-label">Input Tensor</span>
+              <span class="spec-value">224&times;224&times;3</span>
+            </div>
+            <div class="header-spec-item">
+              <span class="spec-label">Healthy Controls</span>
+              <span class="spec-value">12 / 38 Classes</span>
+            </div>
+          </div>
+        </header>
+
+        <div class="two-col-grid">
+          <div class="card">
+            <div class="card-section-header">
+              <div>
+                <h3>Class Distribution Across 14 Crops</h3>
+                <p class="card-subtitle">Number of calibrated foliar conditions per agricultural species (total = 38
+                  classes)</p>
+              </div>
+              <span class="badge-green">Class Skew EDA</span>
+            </div>
+            <div class="eda-bars-container" id="eda-crop-bars">
+              <div class="eda-bar-row"><span class="eda-bar-label">Tomato</span>
+                <div class="eda-bar-track">
+                  <div class="eda-bar-fill" style="width: 100%;"></div>
+                </div><span class="eda-bar-val">10</span>
+              </div>
+              <div class="eda-bar-row"><span class="eda-bar-label">Apple</span>
+                <div class="eda-bar-track">
+                  <div class="eda-bar-fill" style="width: 40%;"></div>
+                </div><span class="eda-bar-val">4</span>
+              </div>
+              <div class="eda-bar-row"><span class="eda-bar-label">Corn (Maize)</span>
+                <div class="eda-bar-track">
+                  <div class="eda-bar-fill" style="width: 40%;"></div>
+                </div><span class="eda-bar-val">4</span>
+              </div>
+              <div class="eda-bar-row"><span class="eda-bar-label">Grape</span>
+                <div class="eda-bar-track">
+                  <div class="eda-bar-fill" style="width: 40%;"></div>
+                </div><span class="eda-bar-val">4</span>
+              </div>
+              <div class="eda-bar-row"><span class="eda-bar-label">Potato</span>
+                <div class="eda-bar-track">
+                  <div class="eda-bar-fill" style="width: 30%;"></div>
+                </div><span class="eda-bar-val">3</span>
+              </div>
+              <div class="eda-bar-row"><span class="eda-bar-label">Bell Pepper</span>
+                <div class="eda-bar-track">
+                  <div class="eda-bar-fill" style="width: 20%;"></div>
+                </div><span class="eda-bar-val">2</span>
+              </div>
+              <div class="eda-bar-row"><span class="eda-bar-label">Cherry</span>
+                <div class="eda-bar-track">
+                  <div class="eda-bar-fill" style="width: 20%;"></div>
+                </div><span class="eda-bar-val">2</span>
+              </div>
+              <div class="eda-bar-row"><span class="eda-bar-label">Peach</span>
+                <div class="eda-bar-track">
+                  <div class="eda-bar-fill" style="width: 20%;"></div>
+                </div><span class="eda-bar-val">2</span>
+              </div>
+              <div class="eda-bar-row"><span class="eda-bar-label">Strawberry</span>
+                <div class="eda-bar-track">
+                  <div class="eda-bar-fill" style="width: 20%;"></div>
+                </div><span class="eda-bar-val">2</span>
+              </div>
+              <div class="eda-bar-row"><span class="eda-bar-label">Blueberry / Orange / Raspberry / Soybean /
+                  Squash</span>
+                <div class="eda-bar-track">
+                  <div class="eda-bar-fill" style="width: 10%;"></div>
+                </div><span class="eda-bar-val">1 ea</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-section-header">
+              <div>
+                <h3>Key EDA Findings &amp; Data Hygiene</h3>
+                <p class="card-subtitle">How exploratory findings shaped preprocessing and inference safeguards</p>
+              </div>
+              <span class="badge-soft">Insights</span>
+            </div>
+
+            <div class="eda-insight-stack">
+              <div class="insight-item">
+                <h4>1. Species Prior Skew (Tomato 10-Class Concentration)</h4>
+                <p>Tomato accounts for 10 of the 38 classes (26.3%). Naive probability summing across classes per crop
+                  causes diffuse Tomato noise to outrank a stronger single-class crop signal. SmartCrop AI counters this
+                  with <strong>peak-signal anti-flock debiasing</strong>.</p>
+              </div>
+              <div class="insight-item">
+                <h4>2. Multi-Condition Status Composition</h4>
+                <p>The corpus spans <strong>12 healthy controls</strong>, plus <strong>26 symptomatic classes</strong>
+                  covering fungal blights, rusts, mildews, bacterial spots, oomycetes, viral mosaics, and two-spotted
+                  spider mite pest damage.</p>
+              </div>
+              <div class="insight-item">
+                <h4>3. Optical Normalization Pipeline</h4>
+                <p>Uploaded specimens vary in orientation, channels (RGBA/Grayscale), and aspect ratio. Every image
+                  undergoes EXIF auto-transpose, strict RGB conversion, bilinear resizing to <code>224&times;224</code>,
+                  and <code>float32 [0, 255]</code> formatting prior to MobileNetV2 inference.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card catalog-section" id="catalog">
+          <div class="catalog-header-row">
+            <div class="catalog-header-text">
+              <h2 class="section-title">Foliar Pathology Reference Index</h2>
+              <p class="section-subtitle">Live directory loaded from <code>/api/info</code> covering all 14 crops and 38
+                calibrated conditions.</p>
+            </div>
+            <div class="catalog-search-wrapper">
+              <svg class="search-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+              <input type="text" id="class-search" class="catalog-search-input"
+                placeholder="Filter crop or disease (e.g., Tomato, Rust, Blight)...">
+            </div>
+          </div>
+
+          <div class="catalog-grid" id="crops-grid"></div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           TAB 4: ARCHITECTURE & MODELS
+           ================================================================ -->
+      <section class="tab-section" id="tab-architecture" role="tabpanel" aria-labelledby="nav-tab-architecture">
+        <header class="page-header-card">
+          <div class="page-header-copy">
+            <span class="section-eyebrow">System Design &amp; Deep Learning</span>
+            <h1 class="page-title">Architecture &amp; Model Engineering</h1>
+            <p class="page-subtitle">Two-stage fine-tuned MobileNetV2 vision backbone paired with 5-view TTA and FastAPI
+              production serving.</p>
+          </div>
+          <div class="header-specs-strip">
+            <div class="header-spec-item">
+              <span class="spec-label">Backbone</span>
+              <span class="spec-value">MobileNetV2</span>
+            </div>
+            <div class="header-spec-item">
+              <span class="spec-label">Pretraining</span>
+              <span class="spec-value">ImageNet</span>
+            </div>
+            <div class="header-spec-item">
+              <span class="spec-label">Serving Stack</span>
+              <span class="spec-value">FastAPI + TF</span>
+            </div>
+          </div>
+        </header>
+
+        <div class="card">
+          <div class="card-section-header">
+            <div>
+              <h2>End-to-End Inference &amp; Safety Pipeline</h2>
+              <p class="card-subtitle">Exact processing sequence executed by <code>POST /api/predict</code> on every
+                uploaded specimen</p>
+            </div>
+            <span class="badge-green">Production Flow</span>
+          </div>
+
+          <div class="pipeline-grid">
+            <div class="pipeline-step">
+              <span class="pipeline-num">01</span>
+              <h4>Image Ingestion</h4>
+              <p>Validates upload (&le;15 MB), fixes smartphone orientation via EXIF transpose, converts to RGB, and
+                resizes bilinearly to <code>224&times;224</code>.</p>
+            </div>
+            <div class="pipeline-step">
+              <span class="pipeline-num">02</span>
+              <h4>MobileNetV2 Forward</h4>
+              <p>Runs fine-tuned inverted-residual depthwise separable CNN to generate raw 38-class softmax
+                probabilities.</p>
+            </div>
+            <div class="pipeline-step">
+              <span class="pipeline-num">03</span>
+              <h4>5-View TTA</h4>
+              <p>Generates full square, mirror, 75% zoom, 60% zoom, and lighting-normalized views scaled via
+                <code>mobilenet_v2.preprocess_input</code>.
+              </p>
+            </div>
+            <div class="pipeline-step">
+              <span class="pipeline-num">04</span>
+              <h4>Top-1 Selection</h4>
+              <p>Averages softmax predictions across all 5 views, applies optional crop filtering, and selects the top
+                predicted class directly.</p>
+            </div>
+            <div class="pipeline-step">
+              <span class="pipeline-num">05</span>
+              <h4>Plain-Language Care</h4>
+              <p>Maps the predicted class to <code>DISEASE_KNOWLEDGE</code> for structured symptoms, immediate cure
+                steps, and prevention tips.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="two-col-grid">
+          <div class="card">
+            <div class="card-section-header">
+              <h3>Why MobileNetV2 for Precision Agriculture?</h3>
+            </div>
+            <ul class="clean-list">
+              <li><strong>Depthwise Separable Convolutions:</strong> Dramatically cuts multiply-accumulate operations
+                compared to heavier CNNs while preserving fine-grained foliar lesion texture detection.</li>
+              <li><strong>Inverted Residual Linear Bottlenecks:</strong> Retains rich color and venation features
+                crucial for distinguishing chlorosis, concentric target rings, and rust pustules.</li>
+              <li><strong>Transfer Learning Efficiency:</strong> Initializing from ImageNet weights accelerates
+                convergence across all 38 PlantVillage classes and improves generalization on rarer conditions.</li>
+              <li><strong>Low-Latency Deployment:</strong> Startup warm-up inference and dynamic GPU memory growth
+                ensure responsive turnaround even on modest CPU hardware.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="card-section-header">
+              <h3>Inference &amp; Preprocessing Rules</h3>
+              <span class="badge-soft">app.py Logic</span>
+            </div>
+            <div class="threshold-list">
+              <div class="threshold-row">
+                <div>
+                  <strong>EXIF &amp; Aspect-Preserving Square Crop</strong>
+                  <p>Auto-orients smartphone photos and crops centered squares before resizing</p>
+                </div>
+                <code>224&times;224 RGB</code>
+              </div>
+              <div class="threshold-row">
+                <div>
+                  <strong>Multi-Scale Test-Time Augmentation</strong>
+                  <p>Averages softmax outputs across 5 views (100%, flip, 75%, 60%, contrast)</p>
+                </div>
+                <code>5 TTA Views</code>
+              </div>
+              <div class="threshold-row">
+                <div>
+                  <strong>MobileNetV2 Preprocessing</strong>
+                  <p>Aligned with <code>train_mobilenet.py</code> input scaling</p>
+                </div>
+                <code>[-1, +1]</code>
+              </div>
+              <div class="threshold-row">
+                <div>
+                  <strong>Direct Top-1 Output</strong>
+                  <p>Returns the top predicted plant &amp; condition with care guidance immediately</p>
+                </div>
+                <code>Argmax Direct</code>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-section-header">
+            <div>
+              <h3>Model Design Trade-Off Comparison</h3>
+              <p class="card-subtitle">Architectural rationale behind selecting fine-tuned MobileNetV2 for live
+                deployment</p>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Architecture Family</th>
+                  <th>Input Size</th>
+                  <th>Relative Compute</th>
+                  <th>Edge / CPU Readiness</th>
+                  <th>Role in SmartCrop AI</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="row-highlight">
+                  <td><strong>MobileNetV2 (Fine-Tuned)</strong> <span class="badge-green-xs">Deployed</span></td>
+                  <td><code>224&times;224 RGB</code></td>
+                  <td>Lightweight (~3.4M params)</td>
+                  <td>High (Fast CPU &amp; mobile)</td>
+                  <td>Active production classifier with 97.00% val accuracy</td>
+                </tr>
+                <tr>
+                  <td>ResNet50 (Transfer Baseline)</td>
+                  <td><code>224&times;224 RGB</code></td>
+                  <td>Heavy (~25.6M params)</td>
+                  <td>Moderate (GPU preferred)</td>
+                  <td>Higher memory overhead for marginal accuracy gain</td>
+                </tr>
+                <tr>
+                  <td>Custom Shallow CNN (From Scratch)</td>
+                  <td><code>224&times;224 RGB</code></td>
+                  <td>Low</td>
+                  <td>High</td>
+                  <td>Weaker fine-grained lesion generalization across 38 classes</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           TAB 5: MODEL EVALUATION
+           ================================================================ -->
+      <section class="tab-section" id="tab-evaluation" role="tabpanel" aria-labelledby="nav-tab-evaluation">
+        <header class="page-header-card">
+          <div class="page-header-copy">
+            <span class="section-eyebrow">Verification &amp; Reliability</span>
+            <h1 class="page-title">Model Evaluation &amp; Diagnostic Calibration</h1>
+            <p class="page-subtitle">Benchmark 80/20 validation metrics, direct diagnostic output states, confusion
+              analysis, and real-world domain shift considerations.</p>
+          </div>
+          <div class="header-specs-strip">
+            <div class="header-spec-item">
+              <span class="spec-label">Held-Out Accuracy</span>
+              <span class="spec-value">97.00%</span>
+            </div>
+            <div class="header-spec-item">
+              <span class="spec-label">Macro F1-Score</span>
+              <span class="spec-value">96.12%</span>
+            </div>
+            <div class="header-spec-item">
+              <span class="spec-label">Output Mode</span>
+              <span class="spec-value">Direct Top-1</span>
+            </div>
+          </div>
+        </header>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span class="kpi-label">Validation Accuracy</span>
+            <strong class="kpi-value">97.00%</strong>
+            <span class="kpi-note">Held-out clean validation split</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Validation Macro F1</span>
+            <strong class="kpi-value">96.12%</strong>
+            <span class="kpi-note">Unweighted average across 38 classes</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Test-Time Views</span>
+            <strong class="kpi-value">5 Views</strong>
+            <span class="kpi-note">Multi-scale &amp; lighting TTA</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Decision Routing</span>
+            <strong class="kpi-value">Direct</strong>
+            <span class="kpi-note">Top predicted plant &amp; condition</span>
+          </div>
+        </div>
+
+        <div class="two-col-grid">
+          <div class="card">
+            <div class="card-section-header">
+              <div>
+                <h3>Benchmark Validation Metrics</h3>
+                <p class="card-subtitle">Verified MobileNetV2 performance on the held-out 80/20 validation split</p>
+              </div>
+              <span class="badge-green">Verified</span>
+            </div>
+
+            <div class="metric-bars-stack">
+              <div class="metric-bar-item">
+                <div class="metric-bar-top">
+                  <span>Held-Out Validation Accuracy</span>
+                  <strong>97.00%</strong>
+                </div>
+                <div class="metric-bar-track">
+                  <div class="metric-bar-fill" style="width: 97%;"></div>
+                </div>
+              </div>
+
+              <div class="metric-bar-item">
+                <div class="metric-bar-top">
+                  <span>Held-Out Validation Macro F1-Score</span>
+                  <strong>96.12%</strong>
+                </div>
+                <div class="metric-bar-track">
+                  <div class="metric-bar-fill" style="width: 96.12%;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-section-header">
+              <div>
+                <h3>Error Analysis &amp; Field Robustness</h3>
+                <p class="card-subtitle">Where visual ambiguities arise and how SmartCrop AI improves field
+                  generalization</p>
+              </div>
+              <span class="badge-amber">Field Notes</span>
+            </div>
+            <ul class="clean-list">
+              <li><strong>Intra-Crop Foliar Lookalikes:</strong> Visually overlapping necrosis patterns (e.g.,
+                <em>Tomato Early Blight</em> vs <em>Late Blight</em> vs <em>Septoria Leaf Spot</em>) benefit from
+                multi-scale 75% and 60% zoom TTA crops that inspect fine lesion rings.
+              </li>
+              <li><strong>Lab-to-Field Domain Shift:</strong> Field-style training augmentations (flips, rotations,
+                zoom, brightness, and contrast) combined with gentle lighting normalization stabilize outdoor smartphone
+                photos.</li>
+              <li><strong>Optional Crop Filtering:</strong> Selecting a known crop species focuses inference strictly
+                across that species&rsquo; calibrated conditions.</li>
+              <li><strong>Agronomic Verification:</strong> Confirm severe field outbreaks with local agricultural
+                extension advisors before large-scale chemical applications.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-section-header">
+            <div>
+              <h3>Runtime Diagnosis Output States</h3>
+              <p class="card-subtitle">How every uploaded photo maps directly into clean, farmer-friendly diagnosis
+                cards</p>
+            </div>
+            <button type="button" class="btn-primary-sm" data-goto-tab="detector">Test Live in Detector &rarr;</button>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Predicted State</th>
+                  <th>Backend Condition</th>
+                  <th>Farmer-Facing Badge</th>
+                  <th>Care Output Policy</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Healthy Foliage</strong></td>
+                  <td>Top predicted class has status <code>Healthy</code></td>
+                  <td><span class="table-pill healthy">Healthy Plant</span></td>
+                  <td>Displays Plant Identified + Healthy condition with monitoring and prevention tips</td>
+                </tr>
+                <tr>
+                  <td><strong>Disease / Pest Detected</strong></td>
+                  <td>Top predicted class has a disease or pest condition</td>
+                  <td><span class="table-pill warning"
+                      style="background: var(--disease-surface); color: var(--disease-text); border-color: var(--disease-border);">Disease
+                      Detected</span></td>
+                  <td>Displays Plant Identified + Problem/Condition with Symptoms, Immediate Cure, and Prevention Tips
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Shared Dashboard Footer -->
+      <footer class="dashboard-footer">
+        <div class="footer-left">
+          <strong data-i18n="footerLeft">SmartCrop AI &mdash; Farmer-Friendly Plant Health Assistant</strong>
+        </div>
+        <div class="footer-right">
+          <span data-i18n="footerRight">Supports 14 Crops &bull; 38 Plant Conditions</span>
+        </div>
+      </footer>
+
+    </main>
+  </div>
+
+  <!-- Sleek Fixed Mobile Bottom Navigation Bar (visible <= 768px) -->
+  <nav class="mobile-bottom-nav" id="mobile-bottom-nav" role="tablist" aria-label="Mobile Navigation">
+    <button type="button" class="mobile-bnav-item active" role="tab" aria-selected="true" data-tab="detector">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round">
+        <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+        <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+      </svg>
+      <span data-i18n="mnavDetector">Detector</span>
+    </button>
+    <button type="button" class="mobile-bnav-item" role="tab" aria-selected="false" data-tab="library">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+      </svg>
+      <span data-i18n="mnavLibrary">Library</span>
+    </button>
+    <button type="button" class="mobile-bnav-item" role="tab" aria-selected="false" data-tab="overview">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10" />
+        <path d="M2 12h20" />
+      </svg>
+      <span data-i18n="mnavOverview">Overview</span>
+    </button>
+    <button type="button" class="mobile-bnav-item" role="tab" aria-selected="false" data-tab="dataset">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round">
+        <ellipse cx="12" cy="5" rx="9" ry="3" />
+        <path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5" />
+      </svg>
+      <span data-i18n="mnavDataset">Dataset</span>
+    </button>
+    <button type="button" class="mobile-bnav-item" role="tab" aria-selected="false" data-tab="architecture">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="12 2 2 7 12 12 22 7 12 2" />
+        <polyline points="2 17 12 22 22 17" />
+      </svg>
+      <span data-i18n="mnavModels">Models</span>
+    </button>
+    <button type="button" class="mobile-bnav-item" role="tab" aria-selected="false" data-tab="evaluation">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 3v18h18" />
+        <path d="m19 9-5 5-4-4-3 3" />
+      </svg>
+      <span data-i18n="mnavEvaluation">Evaluation</span>
+    </button>
+  </nav>
+
+  <!-- Localization Registry + Bundled Offline Knowledge + Application Logic -->
+  <script src="/static/js/translations.js?v=20261122h"></script>
+  <script src="/static/js/knowledge_data.js?v=20261122h"></script>
+  <script src="/static/js/app.js?v=20261122h"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("/sw.js").catch(() => { });
+      });
+    }
+  </script>
+</body>
+
+</html>

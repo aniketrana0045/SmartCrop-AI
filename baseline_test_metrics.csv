@@ -1,0 +1,7 @@
+model_name,model_file,representation,top1_accuracy,top3_accuracy,macro_precision,macro_recall,macro_f1,weighted_f1,eval_time_seconds
+MobileNetV2 Color,smartcrop_mobilenet_color.keras,color,0.9817,0.9983,0.9805,0.9764,0.978,0.9815,10.0
+MobileNetV2 Grayscale,smartcrop_mobilenet_grayscale.keras,grayscale,0.9583,0.9957,0.9516,0.9464,0.9477,0.9576,9.9
+MobileNetV2 Segmented,smartcrop_mobilenet_segmented.keras,segmented,0.9765,0.9982,0.9724,0.9657,0.9684,0.9763,10.2
+Custom CNN Color,smartcrop_color_model.keras,color,0.8282,0.9633,0.7986,0.7631,0.7589,0.8243,6.4
+Custom CNN Grayscale,smartcrop_grayscale_model.keras,grayscale,0.6389,0.8575,0.5972,0.5101,0.5109,0.6125,3.5
+Custom CNN Segmented,smartcrop_segmented_model.keras,segmented,0.7302,0.9128,0.7368,0.6359,0.6451,0.7197,3.5

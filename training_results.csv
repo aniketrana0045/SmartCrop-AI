@@ -1,0 +1,4 @@
+dataset,epochs_completed,training_accuracy,validation_accuracy,training_loss,validation_loss,model_file
+color,5,0.7746294140815735,0.8258907794952393,0.7192104458808899,0.5560190677642822,smartcrop_color_model.keras
+grayscale,5,0.5650262236595154,0.6406407952308655,1.4484143257141113,1.2013081312179565,smartcrop_grayscale_model.keras
+segmented,5,0.713729977607727,0.726912796497345,0.9327167272567749,0.8631213903427124,smartcrop_segmented_model.keras
